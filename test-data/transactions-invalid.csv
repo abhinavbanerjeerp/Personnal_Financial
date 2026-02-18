@@ -1,0 +1,5 @@
+Date,Description,Amount,Category
+2026-02-01,,100.00,Test
+invalid-date,Missing Date Test,50.00,Test
+2026-02-03,Missing Amount,,Test
+2026-02-05,Valid Transaction,-25.50,Valid
