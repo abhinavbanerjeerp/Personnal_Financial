@@ -8,10 +8,13 @@ import Layout from '../shared/components/Layout';
 import Login from '../features/auth/components/Login';
 import Register from '../features/auth/components/Register';
 
-// Main pages (placeholders for now)
-import Dashboard from '../features/dashboard/components/Dashboard';
-import Accounts from '../features/accounts/components/Accounts';
-import Transactions from '../features/transactions/components/Transactions';
+// Main pages
+import { Dashboard } from '../features/dashboard/components/Dashboard';
+import { Accounts } from '../features/accounts/components/Accounts';
+import { Transactions } from '../features/transactions/components/Transactions';
+import { Categories } from '../features/categories/components/Categories';
+import { Import } from '../features/import/components/Import';
+import { Settings } from '../features/settings/components/Settings';
 
 // Protected Route component
 interface ProtectedRouteProps {
@@ -82,6 +85,18 @@ export const router = createBrowserRouter([
       {
         path: 'transactions',
         element: <Transactions />,
+      },
+      {
+        path: 'categories',
+        element: <Categories />,
+      },
+      {
+        path: 'import',
+        element: <Import />,
+      },
+      {
+        path: 'settings',
+        element: <Settings />,
       },
     ],
   },

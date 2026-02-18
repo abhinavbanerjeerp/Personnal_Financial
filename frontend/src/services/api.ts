@@ -99,6 +99,91 @@ export const isAuthenticated = (): boolean => {
   return !!localStorage.getItem('accessToken');
 };
 
+// Category API
+import type {
+  Category,
+  CreateCategoryRequest,
+  UpdateCategoryRequest,
+  Account,
+  CreateAccountRequest,
+  UpdateAccountRequest,
+  BalanceSnapshot,
+} from '../shared/types';
+
+export const categoryApi = {
+  getCategories: (householdId: string) =>
+    api.get<Category[]>(`/category/household/${householdId}`).then((res) => res.data),
+
+  createCategory: (householdId: string, data: CreateCategoryRequest) =>
+    api.post<Category>(`/category/household/${householdId}`, data).then((res) => res.data),
+
+  updateCategory: (id: string, data: UpdateCategoryRequest) =>
+    api.put<Category>(`/category/${id}`, data).then((res) => res.data),
+
+  deleteCategory: (id: string) =>
+    api.delete(`/category/${id}`).then((res) => res.data),
+};
+
+// Account API
+export const accountApi = {
+  getAccounts: (householdId: string) =>
+    api.get<Account[]>(`/account/household/${householdId}`).then((res) => res.data),
+
+  getAccount: (id: string) =>
+    api.get<Account>(`/account/${id}`).then((res) => res.data),
+
+  createAccount: (householdId: string, data: CreateAccountRequest) =>
+    api.post<Account>(`/account/household/${householdId}`, data).then((res) => res.data),
+
+  updateAccount: (id: string, data: UpdateAccountRequest) =>
+    api.put<Account>(`/account/${id}`, data).then((res) => res.data),
+
+  deleteAccount: (id: string) =>
+    api.delete(`/account/${id}`).then((res) => res.data),
+
+  getBalanceHistory: (id: string, startDate?: string, endDate?: string) =>
+    api
+      .get<BalanceSnapshot[]>(`/account/${id}/balance-history`, {
+        params: { startDate, endDate },
+      })
+      .then((res) => res.data),
+};
+
+// Transaction API
+import type {
+  Transaction,
+  CreateTransactionRequest,
+  UpdateTransactionRequest,
+  CreateTransferRequest,
+  TransactionFilter,
+  PagedResult,
+} from '../shared/types';
+
+export const transactionApi = {
+  getTransactions: (filters: TransactionFilter) =>
+    api.get<PagedResult<Transaction>>('/transaction', { params: filters }).then((res) => res.data),
+
+  getTransaction: (id: string) =>
+    api.get<Transaction>(`/transaction/${id}`).then((res) => res.data),
+
+  createTransaction: (data: CreateTransactionRequest) =>
+    api.post<Transaction>('/transaction', data).then((res) => res.data),
+
+  createTransfer: (data: CreateTransferRequest) =>
+    api
+      .post<{ fromTransaction: Transaction; toTransaction: Transaction }>(
+        '/transaction/transfer',
+        data
+      )
+      .then((res) => res.data),
+
+  updateTransaction: (id: string, data: UpdateTransactionRequest) =>
+    api.put<Transaction>(`/transaction/${id}`, data).then((res) => res.data),
+
+  deleteTransaction: (id: string) =>
+    api.delete(`/transaction/${id}`).then((res) => res.data),
+};
+
 // Helper function to get stored user
 export const getStoredUser = () => {
   const userJson = localStorage.getItem('user');

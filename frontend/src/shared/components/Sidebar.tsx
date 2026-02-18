@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Wallet, Receipt, Settings } from 'lucide-react';
+import { LayoutDashboard, Wallet, Receipt, Tag, Upload, Settings } from 'lucide-react';
 
 interface NavItem {
   name: string;
@@ -23,6 +23,16 @@ const navItems: NavItem[] = [
     name: 'Transactions',
     path: '/transactions',
     icon: Receipt,
+  },
+  {
+    name: 'Categories',
+    path: '/categories',
+    icon: Tag,
+  },
+  {
+    name: 'Import',
+    path: '/import',
+    icon: Upload,
   },
   {
     name: 'Settings',

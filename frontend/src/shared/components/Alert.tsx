@@ -3,17 +3,24 @@ import { X, AlertCircle, CheckCircle, Info, AlertTriangle } from 'lucide-react';
 
 interface AlertProps {
   type?: 'info' | 'success' | 'warning' | 'error';
+  variant?: 'info' | 'success' | 'warning' | 'error';
   title?: string;
-  message: string;
+  message?: string;
+  children?: React.ReactNode;
   onClose?: () => void;
+  className?: string;
 }
 
 export const Alert: React.FC<AlertProps> = ({
-  type = 'info',
+  type,
+  variant,
   title,
   message,
+  children,
   onClose,
+  className = '',
 }) => {
+  const alertType = variant || type || 'info';
   const styles = {
     info: {
       container: 'bg-blue-50 border-blue-200',
@@ -45,20 +52,26 @@ export const Alert: React.FC<AlertProps> = ({
     },
   };
 
-  const style = styles[type];
+  const style = styles[alertType];
   const Icon = style.Icon;
 
   return (
-    <div className={`rounded-lg border p-4 ${style.container}`}>
+    <div className={`rounded-lg border p-4 ${style.container} ${className}`}>
       <div className="flex items-start">
-        <Icon className={`h-5 w-5 ${style.icon} mr-3 flex-shrink-0 mt-0.5`} />
+        {!children && <Icon className={`h-5 w-5 ${style.icon} mr-3 flex-shrink-0 mt-0.5`} />}
         <div className="flex-1">
-          {title && (
-            <h3 className={`text-sm font-semibold ${style.title} mb-1`}>
-              {title}
-            </h3>
+          {children ? (
+            children
+          ) : (
+            <>
+              {title && (
+                <h3 className={`text-sm font-semibold ${style.title} mb-1`}>
+                  {title}
+                </h3>
+              )}
+              {message && <p className={`text-sm ${style.message}`}>{message}</p>}
+            </>
           )}
-          <p className={`text-sm ${style.message}`}>{message}</p>
         </div>
         {onClose && (
           <button
